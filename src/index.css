@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 60 9% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 60 9% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 60 9% 18%;
+
+    --primary: 45 100% 51%;
+    --primary-foreground: 60 9% 18%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 60 9% 18%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 45 100% 51%;
+    --accent-foreground: 60 9% 18%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 45 100% 51%;
+
+    --radius: 0.75rem;
+
+    /* Note colors */
+    --note-default: 0 0% 100%;
+    --note-red: 0 65% 88%;
+    --note-orange: 25 90% 82%;
+    --note-yellow: 48 95% 85%;
+    --note-green: 146 50% 82%;
+    --note-teal: 175 50% 82%;
+    --note-blue: 207 70% 85%;
+    --note-purple: 260 50% 85%;
+    --note-pink: 340 75% 88%;
+
+    /* Transitions */
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 0 0% 12%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 16%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 16%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 45 100% 51%;
+    --primary-foreground: 60 9% 18%;
+
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 45 100% 51%;
+    --accent-foreground: 60 9% 18%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 45 100% 51%;
+
+    /* Note colors - darker versions for dark mode */
+    --note-default: 0 0% 16%;
+    --note-red: 0 45% 25%;
+    --note-orange: 25 60% 28%;
+    --note-yellow: 48 70% 30%;
+    --note-green: 146 35% 25%;
+    --note-teal: 175 35% 25%;
+    --note-blue: 207 45% 28%;
+    --note-purple: 260 35% 28%;
+    --note-pink: 340 45% 28%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
