@@ -4,6 +4,7 @@ import { Sidebar } from '@/components/Sidebar';
 import { CreateNote } from '@/components/CreateNote';
 import { NoteCard } from '@/components/NoteCard';
 import { NoteEditor } from '@/components/NoteEditor';
+import Chat from './Chat';
 import { useNotes } from '@/hooks/useNotes';
 import { Note, ChecklistItem } from '@/types/note';
 
@@ -28,6 +29,7 @@ const Index = () => {
     updateChecklistItem,
     addChecklistItem,
     deleteChecklistItem,
+    refreshNotes,
   } = useNotes();
 
   useEffect(() => {
@@ -59,7 +61,7 @@ const Index = () => {
     notes.forEach((note, index) => {
       exportContent += `${index + 1}. ${note.title || 'Untitled Note'}\n`;
       exportContent += '─'.repeat(80) + '\n';
-      
+
       if (note.isChecklist && note.checklistItems) {
         exportContent += 'Type: Checklist\n\n';
         note.checklistItems.forEach(item => {
@@ -69,7 +71,7 @@ const Index = () => {
         exportContent += 'Type: Note\n\n';
         exportContent += note.content || 'No content\n';
       }
-      
+
       exportContent += '\n';
       if (note.labels.length > 0) {
         exportContent += `Labels: ${note.labels.join(', ')}\n`;
@@ -104,10 +106,10 @@ const Index = () => {
       reminderDate,
       checklistItems: isChecklist
         ? content.split('\n').filter(line => line.trim()).map((line, idx) => ({
-            id: `${Date.now()}-${idx}`,
-            text: line.trim(),
-            checked: false,
-          }))
+          id: `${Date.now()}-${idx}`,
+          text: line.trim(),
+          checked: false,
+        }))
         : undefined,
     });
   };
@@ -232,11 +234,17 @@ const Index = () => {
               </div>
             )}
 
-            {filteredNotes.length === 0 && (
+            {filteredNotes.length === 0 && currentView !== 'botzi' && (
               <div className="text-center py-16">
                 <p className="text-muted-foreground text-lg">
                   {searchQuery ? 'No notes found' : 'No notes yet. Create your first note!'}
                 </p>
+              </div>
+            )}
+
+            {currentView === 'botzi' && (
+              <div className="py-8">
+                <Chat onRefresh={refreshNotes} />
               </div>
             )}
           </div>

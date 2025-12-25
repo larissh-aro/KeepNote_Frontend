@@ -16,19 +16,26 @@ export const useNotes = () => {
 
     // fetch notes from backend
     (async () => {
-      try {
-        const res = await fetch(`${API_BASE}/api/notes`);
-        if (res.ok) {
-          const data: Note[] = await res.json();
-          setNotes(data);
-        } else {
-          logger.error({ message: 'Failed to fetch notes', body: await res.text() });
-        }
-      } catch (err) {
-        logger.error({ message: 'Error fetching notes', err });
-      }
+      await fetchNotes();
     })();
   }, []);
+
+  const fetchNotes = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/notes`);
+      if (res.ok) {
+        const data: Note[] = await res.json();
+        setNotes(data);
+        return data;
+      } else {
+        logger.error({ message: 'Failed to fetch notes', body: await res.text() });
+        return null;
+      }
+    } catch (err) {
+      logger.error({ message: 'Error fetching notes', err });
+      return null;
+    }
+  };
 
   useEffect(() => {
     localStorage.setItem(LABELS_KEY, JSON.stringify(labels));
@@ -156,6 +163,7 @@ export const useNotes = () => {
   return {
     notes,
     labels,
+    refreshNotes: fetchNotes,
     addNote,
     updateNote,
     deleteNote,

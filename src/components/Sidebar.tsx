@@ -1,4 +1,4 @@
-import { Lightbulb, Archive, Tag, X, Download } from 'lucide-react';
+import { Lightbulb, Archive, Tag, X, Download, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
@@ -73,6 +73,18 @@ export const Sidebar = ({
           >
             <Archive className="h-4 w-4 mr-2" />
             Archive
+          </Button>
+
+          <Button
+            variant={currentView === 'botzi' ? 'secondary' : 'ghost'}
+            className="justify-start"
+            onClick={() => {
+              onViewChange('botzi');
+              onClose();
+            }}
+          >
+            <MessageSquare className="h-4 w-4 mr-2" />
+            Botzi
           </Button>
 
           <div className="pt-4 border-t mt-4">
